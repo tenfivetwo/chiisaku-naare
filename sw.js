@@ -1,12 +1,12 @@
 /* まめまる — オフライン用 Service Worker
  *
  * ■ 大事なこと（更新のとき）
- *   ゲーム本体（index.html）は「まずネットから、つながらなければキャッシュから」で動きます。
- *   なので index.html を差し替えるだけで、次にオンラインで開いた人には新しい版が届きます。
+ *   ゲーム本体（index.html）も アイコン・manifest も「まずネットから、つながらなければキャッシュから」で動きます。
+ *   なので差し替えるだけで、次にオンラインで開いた人には新しい版が届きます。
  *   ★ VERSION を上げる必要はありません。上げ忘れても事故りません。
- *   （VERSION が効くのは、めったに変えないアイコンと manifest だけです）
+ *   ★ アイコンを変えたときに上げるのは index.html と manifest.webmanifest の ?v= です（iPhone 用）
  */
-const VERSION = "v27";   // v27: manifest の 説明文から「ひよこ」を 消した
+const VERSION = "v28";   // v28: アイコン・manifest も まずネット（?v= を 上げれば 新しい 絵が 届く）
 const CACHE = "mamemaru-" + VERSION;
 
 /* オフラインでも遊べるように、最初に取っておくファイル */
@@ -70,19 +70,19 @@ self.addEventListener("fetch", e => {
     return;
   }
 
-  /* アイコンや manifest … キャッシュ優先（ほとんど変わらないので） */
+  /* アイコンや manifest … これも まずネット。だめならキャッシュ。
+   * （v28 まで は キャッシュ優先で、しかも ?v= を 見ずに 探して いた ので、
+   *   アイコンを 変えて ?v= を 上げても、一度 遊んだ 人には 古い 絵が 出つづけた）
+   * キャッシュから 出す ときだけ ?v= を 見ない（オフラインなら どの 版でも 出せれば よい） */
   e.respondWith(
-    caches.match(e.request, { ignoreSearch: true }).then(hit => {
-      if (hit) return hit;
-      return fetch(e.request)
-        .then(res => {
-          if (res && res.status === 200 && res.type === "basic"){
-            const copy = res.clone();
-            caches.open(CACHE).then(c => c.put(e.request, copy));
-          }
-          return res;
-        })
-        .catch(() => hit);
-    })
+    fetch(e.request)
+      .then(res => {
+        if (res && res.status === 200 && res.type === "basic"){
+          const copy = res.clone();
+          caches.open(CACHE).then(c => c.put(e.request, copy));
+        }
+        return res;
+      })
+      .catch(() => caches.match(e.request, { ignoreSearch: true }))
   );
 });

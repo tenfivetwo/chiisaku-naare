@@ -9,9 +9,12 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="まめまる">
 <meta name="description" content="同じ子どうしがくっつくと小さくなる、不思議な動物パズル。">
-<link rel="apple-touch-icon" href="icons/icon-180.png">
-<link rel="icon" href="icons/icon-192.png">
-<link rel="manifest" href="manifest.webmanifest">
+<!-- **アイコンを変えたら ?v= を上げる**（ここの3つと manifest.webmanifest の icons の4つ。同じ数字にそろえる）。
+     iPhone はアイコンを同じアドレスのまましまっておくので、ホーム画面に追加し直しても古い絵のままになる。
+     アドレスの後ろを変えれば、新しい絵として取りに行く。Android は manifest の中身が変わったのを見て、次に開いたあとで描きかえる -->
+<link rel="apple-touch-icon" href="icons/icon-180.png?v=20261128">
+<link rel="icon" href="icons/icon-192.png?v=20261128">
+<link rel="manifest" href="manifest.webmanifest?v=20261128">
 <title>まめまる 〜くっつくと小さくなる〜</title>
 <style>
   * {
