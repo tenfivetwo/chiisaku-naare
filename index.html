@@ -348,6 +348,8 @@
   }
 
   /* 1回 遊んだ あとだけ 出る ひとこと。えらび画面を 最初に 出さない かわり。 */
+  /* 著作権の表示（2026-11-30・作者が「タイトルのいちばん下」を選んだ）。いちばん下なので ほかの ボタンの 位置は 変わらない */
+  #overlay p.copyr { font-size: 11px; color: #a58e83; letter-spacing: .03em; }
   #overlay p.pickHint { font-size: 11px; color: #e08aa8; margin-top: -4px; }
 
   /* けしきの 図鑑。**たての 予算を 食わない こと**（ここは いつも 足りて いない）。
@@ -744,6 +746,7 @@
       <button class="link" id="codeBtn">記録を保存・読み込み</button>
       <button class="link" id="editCharBtn">まめまるを選びなおす</button>
       <p class="pickHint hidden" id="pickHint">好きなまめまるを 6つ選べます ✨</p>
+      <p class="copyr">© 2026 tenfivetwo</p>
     </div>
   </div>
 
